@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Happy 1 Month Anniversary</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,500&family=Nunito:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#2a1020; --bg2:#4a1a36; --rose:#ff8fab; --blush:#ffd6e0; --gold:#f4c97a; --text:#fff1f5;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:'Nunito',sans-serif;color:var(--text);
+    background:linear-gradient(180deg,var(--bg),var(--bg2));
+    min-height:100vh;overflow-x:hidden;
+  }
+  /* Layar pembuka */
+  #cover{
+    position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;gap:18px;text-align:center;padding:24px;
+    background:radial-gradient(circle at 50% 40%,var(--bg2),var(--bg));
+    transition:opacity .8s;
+  }
+  #cover.hide{opacity:0;pointer-events:none}
+  #cover h2{font-family:'Playfair Display',serif;font-size:2rem}
+  #cover button{
+    font:inherit;font-weight:600;font-size:1.05rem;padding:14px 30px;border:0;border-radius:40px;
+    background:var(--rose);color:#3b0f26;cursor:pointer;
+    animation:denyut 1.6s ease-in-out infinite;
+  }
+  @keyframes denyut{50%{transform:scale(1.07)}}
+  main{max-width:720px;margin:0 auto;padding:64px 20px 80px}
+  .hero{text-align:center;padding:30px 0 50px}
+  .hero .bulan{font-family:'Playfair Display',serif;font-style:italic;color:var(--gold);font-size:1.2rem}
+  .hero h1{font-family:'Playfair Display',serif;font-size:clamp(2.4rem,9vw,3.8rem);line-height:1.15;margin:10px 0 18px}
+  .hero p{color:var(--blush);max-width:520px;margin:0 auto}
+  .surat{
+    background:rgba(255,255,255,.06);border-left:3px solid var(--rose);
+    padding:24px 26px;border-radius:0 14px 14px 0;line-height:1.85;font-size:1.05rem;
+  }
+  .surat p+p{margin-top:14px}
+  .surat .ttd{font-family:'Playfair Display',serif;font-style:italic;color:var(--gold);margin-top:18px}
+  h3{font-family:'Playfair Display',serif;font-size:1.6rem;margin:60px 0 18px;text-align:center}
+  .galeri{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+  .galeri figure{overflow:hidden;border-radius:12px;background:#000}
+  .galeri img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block;transition:transform .4s}
+  .galeri figure:hover img{transform:scale(1.05)}
+  .galeri figcaption{padding:8px 10px;font-size:.85rem;color:var(--blush);background:rgba(0,0,0,.35)}
+  video{width:100%;border-radius:14px;background:#000;display:block}
+  .ig{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
+  .ig a{
+    text-decoration:none;color:var(--text);padding:12px 22px;border-radius:40px;
+    border:1.5px solid var(--rose);font-weight:600;transition:background .2s,color .2s;
+  }
+  .ig a:hover,.ig a:focus-visible{background:var(--rose);color:#3b0f26;outline:none}
+  footer{text-align:center;margin-top:50px;color:var(--blush);font-size:.9rem}
+  #musik{
+    position:fixed;right:16px;bottom:16px;z-index:40;width:48px;height:48px;border-radius:50%;
+    border:0;background:var(--rose);color:#3b0f26;font-size:1.2rem;cursor:pointer;
+  }
+  .hati{position:fixed;bottom:-30px;pointer-events:none;z-index:1;animation:naik linear forwards}
+  @keyframes naik{to{transform:translateY(-110vh);opacity:0}}
+  @media (prefers-reduced-motion:reduce){.hati{display:none}#cover button{animation:none}}
+</style>
+</head>
+<body>
+
+<!-- Layar pembuka: ketukan ini yang membuat lagu bisa langsung menyala -->
+<div id="cover">
+  <h2>HAI SAYANGKU 💌</h2>
+  <button id="buka">Buka</button>
+</div>
+
+<main>
+  <section class="hero">
+    <div class="bulan">1 bulan bersama</div>
+    <h1>Happy Anniversary, <span id="namaPasangan"></span></h1>
+    <p>Satu bulan yang singkat, tapi rasanya aku sudah mengenalmu lama sekali.</p>
+  </section>
+
+  <section class="surat" id="surat">
+    <!-- Edit kalimat romantis kamu di sini -->
+    <p>Aku tidak berjanji bahwa setiap hari bersamaku akan selalu menyenangkan. Namun, aku ingin memastikan bahwa kamu tidak perlu mempertanyakan apakah kamu masih dicintai, bahkan pada hari-hari ketika semuanya terasa sulit..</p>
+    <p>Aku tidak pernah benar-benar memahami waktu, sampai akhirnya aku berharap beberapa momen bersamamu dapat berlangsung lebih lama.</p>
+    <p>Semoga ini baru awal dari bulan-bulan yang panjang. Aku sayang kamu.</p>
+    <p class="ttd">— <span id="namaAku"></span></p>
+  </section>
+
+  <h3>Kenangan Kita</h3>
+  <section class="galeri" id="galeri"></section>
+
+  <h3>Video Kita</h3>
+  <video id="video" controls playsinline preload="metadata"></video>
+
+  <h3>Instagram Kita</h3>
+  <section class="ig" id="ig"></section>
+
+  <footer>I love You for the Eternity and Beyond🤍</footer>
+</main>
+
+<button id="musik" aria-label="Putar atau jeda lagu">🎵</button>
+<audio id="lagu" loop preload="auto"></audio>
+
+<script>
+/* ============ EDIT BAGIAN INI SAJA ============ */
+const CONFIG = {
+  namaAku: "Beloved Boyfriend",
+  namaPasangan: "Sayangku ",
+
+  // Lagu pilihanmu: taruh file mp3 di folder yang sama, lalu tulis namanya di sini
+  lagu: "Keepme.mp3",
+
+  // Foto selama pacaran (file di folder yang sama atau folder "foto/")
+  foto: [
+    { src: "foto2.jpeg", caption: "Pana Coffee" },
+    { src: "foto1.jpeg", caption: "First Date kita Bakso Mama" },
+    { src: "foto3.jpeg", caption: "First time kamu ajak Ke Kampus" },
+    { src: "foto4.jpeg", caption: "Photobooth yang kamu mau" },
+    { src: "foto5.jpeg", caption: "INI LUCU" },
+    { src: "foto6.jpeg", caption: "INI IMUT" },
+  ],
+
+  // Video (mp4)
+  video: "vid1.mp4",
+
+  // Instagram kalian
+  instagram: [
+    { nama: "@eternall.serenity",   url: "https://www.instagram.com/eternall.serenity" },
+  ]
+};
+/* =============================================== */
+
+const lagu = document.getElementById('lagu');
+const tombolMusik = document.getElementById('musik');
+const cover = document.getElementById('cover');
+
+document.getElementById('namaAku').textContent = CONFIG.namaAku;
+document.getElementById('namaPasangan').textContent = CONFIG.namaPasangan;
+lagu.src = CONFIG.lagu;
+document.getElementById('video').src = CONFIG.video;
+
+document.getElementById('galeri').innerHTML = CONFIG.foto.map(f =>
+  `<figure><img src="${f.src}" alt="${f.caption}" loading="lazy"><figcaption>${f.caption}</figcaption></figure>`
+).join('');
+
+document.getElementById('ig').innerHTML = CONFIG.instagram.map(i =>
+  `<a href="${i.url}" target="_blank" rel="noopener">${i.nama}</a>`
+).join('');
+
+function mulai(){
+  cover.classList.add('hide');
+  lagu.play().catch(()=>{});
+  tombolMusik.textContent = '🎵';
+  setInterval(hati, 900);
+}
+
+/* Coba putar otomatis saat halaman dibuka. Browser sering memblokirnya,
+   jadi tombol "Buka" tadi jadi cadangan yang pasti berhasil. */
+lagu.play().then(()=>{ cover.classList.add('hide'); setInterval(hati, 900); }).catch(()=>{});
+
+document.getElementById('buka').addEventListener('click', mulai);
+
+tombolMusik.addEventListener('click', ()=>{
+  if(lagu.paused){ lagu.play(); tombolMusik.textContent='🎵'; }
+  else { lagu.pause(); tombolMusik.textContent='🔇'; }
+});
+
+function hati(){
+  const h = document.createElement('div');
+  h.className = 'hati';
+  h.textContent = ['💗','💖','🤍','💕'][Math.floor(Math.random()*4)];
+  h.style.left = Math.random()*100 + 'vw';
+  h.style.fontSize = (14 + Math.random()*18) + 'px';
+  h.style.animationDuration = (6 + Math.random()*5) + 's';
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(), 11000);
+}
+</script>
+</body>
+</html>
